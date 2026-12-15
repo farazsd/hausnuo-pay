@@ -10,34 +10,24 @@ class JobApplicationController extends Controller
 {
     public function index()
     {
-        $applications = JobApplication::with('jobOpening')
-            ->latest()
-            ->paginate(10);
-
-        return view('admin.job-applications.index', compact('applications'));
+        $applications = JobApplication::latest()->paginate(10);
+        return view('admin.applications.index', compact('applications'));
     }
 
-    public function show(JobApplication $jobApplication)
+    public function show(JobApplication $application)
     {
-        return view('admin.job-applications.show', compact('jobApplication'));
+        return view('admin.applications.show', compact('application'));
     }
 
-    public function update(Request $request, JobApplication $jobApplication)
+    public function update(Request $request, JobApplication $application)
     {
-        $data = $request->validate([
-            'status' => 'required|in:pending,reviewed,shortlisted',
-        ]);
-
-        $jobApplication->update($data);
-
-        return back()->with('success', 'Application status updated!');
+        $application->update(['status' => $request->status]);
+        return back()->with('success', 'Status updated!');
     }
 
-    public function destroy(JobApplication $jobApplication)
+    public function destroy(JobApplication $application)
     {
-        $jobApplication->delete();
-
-        return redirect()->route('admin.job-applications.index')
-            ->with('success', 'Application deleted!');
+        $application->delete();
+        return back()->with('success', 'Application deleted!');
     }
 }

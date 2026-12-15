@@ -392,14 +392,7 @@
                         <!-- APPLY BUTTON -->
                         <div class="flex items-center lg:justify-end">
 
-                            <a href="#"
-                               class="inline-flex items-center justify-center gap-3 w-full lg:w-auto px-7 py-3.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-200 hover:-translate-y-0.5 transition duration-300">
-
-                                Apply Now
-
-                                <span class="text-lg">→</span>
-
-                            </a>
+                           <a href="{{ route('careers.apply', $job) }}" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-2.5 rounded-xl whitespace-nowrap">Apply Now</a>
 
                         </div>
 

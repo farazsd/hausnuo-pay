@@ -10,8 +10,9 @@ use App\Http\Controllers\Admin\LoanController;
 use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\JobController;
-use App\Http\Controllers\Admin\JobApplicationController;
+use App\Http\Controllers\Admin\JobApplicationController as AdminApplicationController;
 use App\Http\Controllers\Admin\BranchController;
+use App\Http\Controllers\JobApplicationController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
 use App\Http\Controllers\Admin\LoanApplicationController;
@@ -21,6 +22,9 @@ use App\Http\Controllers\Admin\SettingController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/enquiry', [EnquiryController::class, 'store'])->name('enquiry.store');
 Route::get('/careers', [CareerController::class, 'index'])->name('careers');
+
+Route::get('/careers/apply/{job}', [JobApplicationController::class, 'create'])->name('careers.apply');
+Route::post('/careers/apply/{job}', [JobApplicationController::class, 'store'])->name('careers.apply.store');
 // User Dashboard
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -61,8 +65,8 @@ Route::middleware(['auth', 'role:super-admin'])
         // Jobs
         Route::resource('jobs', JobController::class);
 
-        // Job Applications
-        Route::resource('applications', JobApplicationController::class)
+        // Job Applications  as AdminApplicationController
+        Route::resource('applications', AdminApplicationController::class)
             ->parameters(['applications' => 'jobApplication'])
             ->only(['index', 'show', 'update', 'destroy']);
 

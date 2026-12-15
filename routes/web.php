@@ -1,0 +1,92 @@
+
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\CareerController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LoanController;
+use App\Http\Controllers\Admin\PropertyController;
+use App\Http\Controllers\Admin\PartnerController;
+use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\JobApplicationController;
+use App\Http\Controllers\Admin\BranchController;
+use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
+use App\Http\Controllers\Admin\LoanApplicationController;
+use App\Http\Controllers\Admin\SettingController;
+
+// Frontend
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/enquiry', [EnquiryController::class, 'store'])->name('enquiry.store');
+Route::get('/careers', [CareerController::class, 'index'])->name('careers');
+// User Dashboard
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+// Profile Routes
+Route::middleware('auth')->group(function () {
+
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+});
+
+// Admin Routes
+Route::middleware(['auth', 'role:super-admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+        // Dashboard
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // Loans
+        Route::resource('loans', LoanController::class);
+
+        // Properties
+        Route::resource('properties', PropertyController::class);
+
+        // Lending Partners
+        Route::resource('partners', PartnerController::class);
+
+        // Jobs
+        Route::resource('jobs', JobController::class);
+
+        // Job Applications
+        Route::resource('applications', JobApplicationController::class)
+            ->parameters(['applications' => 'jobApplication'])
+            ->only(['index', 'show', 'update', 'destroy']);
+
+        // Branches
+        Route::resource('branches', BranchController::class);
+
+        // FAQs
+        Route::resource('faqs', FaqController::class);
+
+        // Enquiries
+        Route::resource('enquiries', AdminEnquiryController::class)
+            ->only(['index', 'show', 'update', 'destroy']);
+
+        // Loan Applications
+        Route::resource('loan-applications', LoanApplicationController::class)
+            ->only(['index', 'show', 'update', 'destroy']);
+
+        // Settings
+        Route::get('/settings', [SettingController::class, 'index'])
+            ->name('settings.index');
+
+        Route::post('/settings', [SettingController::class, 'update'])
+            ->name('settings.update');
+    });
+
+require __DIR__.'/auth.php';

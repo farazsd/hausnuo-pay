@@ -41,7 +41,7 @@
                     @auth
                         <a href="{{ route('admin.dashboard') }}" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">Admin</a>
                     @else
-                        <a href="{{ route('login') }}" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition">Login</a>
+                        <a href="{{ route('login') }}" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition"></a>
                     @endauth
                     <a href="#enquiry" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition shadow-sm">
                         Apply Now

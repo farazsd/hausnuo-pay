@@ -14,8 +14,8 @@ class SuperAdminSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $email = env('admin@example.com');
-        $password = env('Admin@123');
+        $email = config('admin.email');
+        $password = config('admin.password');
 
         if (!$email || !$password) {
             throw new \RuntimeException('Admin credentials are missing.');

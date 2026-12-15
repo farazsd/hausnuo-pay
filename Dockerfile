@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build
 
 # Laravel PHP application
-FROM php:8.2-cli
+FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y \
     git unzip curl ca-certificates \

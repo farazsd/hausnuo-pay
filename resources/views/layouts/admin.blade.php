@@ -18,6 +18,8 @@
                 <a href="{{ route('admin.partners.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Lending Partners</a>
                 <a href="{{ route('admin.jobs.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Job Openings</a>
                 <a href="{{ route('admin.applications.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Job Applications</a>
+                <a href="{{ route('admin.assignment-questions.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Assignment Questions</a>
+                <a href="{{ route('admin.onboarding-tasks.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Onboarding Tasks</a>
                 <a href="{{ route('admin.branches.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Branches</a>
                 <a href="{{ route('admin.faqs.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">FAQs</a>
                 <a href="{{ route('admin.enquiries.index') }}" class="block px-3 py-2 rounded hover:bg-gray-700">Enquiries</a>

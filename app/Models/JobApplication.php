@@ -38,4 +38,14 @@ class JobApplication extends Model
     {
         return $this->belongsTo(JobOpening::class);
     }
+
+    public function assignmentSubmission()
+    {
+        return $this->hasOne(AssignmentSubmission::class);
+    }
+
+    public function onboardingSubmission()
+{
+    return $this->hasOne(OnboardingSubmission::class);
+}
 }
